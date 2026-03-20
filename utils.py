@@ -13,6 +13,12 @@ import time
 
 CONFIG_FILE = "config.json"
 
+def clean_content(text: str) -> str:
+    text = re.sub(r'https?://\S+', '[Link]', text)
+    text = re.sub(r'[-=_]{3,}', '', text)
+    text = re.sub(r'\n\s*\n', '\n', text)
+    return text.strip()
+
 def wait_for_config(config_file: str) -> dict:
     flag_info = True
     while not os.path.exists(config_file):
@@ -73,7 +79,8 @@ def mailnotice(server: IMAPClient):
         if responses:
             message = get_message(server)
             subject = decode_mime_words(message.get("Subject"))
-            body = get_body_message(message)
+            raw_body = get_body_message(message)
+            body = clean_content(raw_body)
             system_popup(subject=subject, body=body)
         time.sleep(1)
 

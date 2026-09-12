@@ -8,7 +8,7 @@ Real-time email popup notifier for Linux. Watches IMAP inbox and shows desktop n
 - Low CPU and RAM (~20-30MB)
 
 ### Preview
-<img width="594" height="314" alt="image" src="https://github.com/user-attachments/assets/553063d3-578f-4e5b-adf8-2e31dc49d083.png" />
+<img width="594" height="314" alt="image" src="https://github.com/user-attachments/assets/553063d3-578f-4e5b-adf8-2e31dc49d083" />
 
 ## Install
 

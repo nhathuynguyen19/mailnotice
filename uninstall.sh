@@ -3,8 +3,9 @@ set -e
 
 APP_DIR="$(cd "$(dirname "$0")" && pwd)"
 SERVICE_NAME="mailnotice"
-PKG_FILE="$APP_DIR/package_requirements.txt"
 CONFIG_CMD="$HOME/.local/bin/mailnotice-config"
+
+HELP_CMD="$HOME/.local/bin/mailnotice-help"
 
 echo "[INFO] Uninstalling MailNotice..."
 
@@ -27,6 +28,12 @@ fi
 if [ -f "$CONFIG_CMD" ]; then
     echo "[INFO] Removing mailnotice-config command..."
     rm -f "$CONFIG_CMD"
+fi
+
+# Xóa lệnh mailnotice-help
+if [ -f "$HELP_CMD" ]; then
+    echo "[INFO] Removing mailnotice-help command..."
+    rm -f "$HELP_CMD"
 fi
 
 echo "[INFO] MailNotice has been uninstalled!"

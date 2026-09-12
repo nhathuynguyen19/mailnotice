@@ -1,53 +1,61 @@
 # Mail Notice
+
+Real-time email popup notifier for Linux. Watches IMAX inbox and shows desktop notifications on new mail.
+
 ## Features
-- Real-time email pop-up
-- Run as a user service
-- Use less CPU and RAM (around 20-30MB) 
+- Real-time email popup (libnotify)
+- Runs as a user systemd service
+- Low CPU and RAM (~20-30MB)
 
 ### Preview
-<img width="594" height="314" alt="image" src="https://github.com/user-attachments/assets/553063d3-578f-4e5b-adf8-2e31dc49d083" />
+<img width="594" height="314" alt="image" src="https://github.com/user-attachments/assets/553063d3-578f-4e5b-adf8-2e31dc49d083.png" />
 
 ## Install
-### Linux (Xubuntu 24.04.3 LTS x86_64,...)
-- [Open terminal](https://www.reddit.com/r/linuxmasterrace/comments/tyyjr4/how_do_you_open_the_terminal/)
-- Install [git](https://git-scm.com/install/linux), python, pip if it is not installed yet
-- [Paste](https://stackoverflow.com/questions/7123709/how-to-paste-into-a-terminal) this into the terminal
+
 ```bash
 git clone https://github.com/nhathuynguyen19/mailnotice.git
 cd mailnotice/
 chmod +x ./*.sh
 ./install.sh
 ```
-- After installation, don't close terminal and navigate to [Config Help](https://github.com/nhathuynguyen19/mailnotice/blob/master/README.md#config-help)
-### Windows
-*Updating...*
-### MacOS
-*Updating...*
 
-## Config Help
-- [Paste](https://stackoverflow.com/questions/7123709/how-to-paste-into-a-terminal) `mailnotice-config` into the terminal (for the first time)
-### Gmail
-- `IMAP Host`: `imap.gmail.com`
-- `Username`: Type your email
-- `App password`: paste [app password](https://myaccount.google.com/apppasswords) into terminal (password will not show, then press Enter to complete)
+`install.sh` auto-detects and installs system deps (`libcairo2-dev`, `python3-gi`, `python3-cairo`, …), creates venv with `--system-site-packages`, then installs `imapclient` via pip.
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `mailnotice-config` | Set IMAP host / username / app password |
+| `mailnotice-help` | Show status, config guide, restart, uninstall |
+
+## Config
+
+Run `mailnotice-config` and enter:
+- **IMAP Host**: e.g. `imap.gmail.com`
+- **Username**: your email
+- **App password**: from https://myaccount.google.com/apppasswords (Gmail)
+
+Saved to `config.json`.
+
+## Usage
+
+```bash
+mailnotice-help                # quick reference
+systemctl --user status mailnotice
+journalctl --user -u mailnotice -f
+systemctl --user restart mailnotice
+```
+
 ## Uninstall
-## Linux (Xubuntu 24.04.3 LTS x86_64,...)
-- [Open terminal](https://www.reddit.com/r/linuxmasterrace/comments/tyyjr4/how_do_you_open_the_terminal/)
-- [Paste this into the terminal](https://stackoverflow.com/questions/7123709/how-to-paste-into-a-terminal)
+
 ```bash
 ./uninstall.sh
 ```
-## Force Start Service
 
-```bash
-systemctl --user daemon-reload
-systemctl --user enable $SERVICE_NAME
-systemctl --user start $SERVICE_NAME
-```
+Removes service, venv, `mailnotice-config`, `mailnotice-help`.
 
+## Requirements
 
-
-
-
-
-
+- Linux (Debian/Ubuntu/Mint/Xubuntu)
+- Python 3.12+
+- X11 session (for libnotify popup)

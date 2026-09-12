@@ -1,3 +1,1 @@
 imapclient==3.0.1
-pycairo==1.28.0
-PyGObject==3.54.5

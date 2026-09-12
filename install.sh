@@ -6,9 +6,48 @@ SERVICE_NAME="mailnotice"
 BIN_DIR="$HOME/.local/bin"
 SERVICE_FILE="$HOME/.config/systemd/user/${SERVICE_NAME}.service"
 
+echo "[INFO] Checking system dependencies..."
+MISSING_DEPS=0
+
+if ! pkg-config --exists cairo 2>/dev/null; then
+    echo "[INFO] libcairo2-dev missing."
+    MISSING_DEPS=1
+fi
+
+if ! python3 -m venv --help >/dev/null 2>&1; then
+    echo "[INFO] python3-venv missing."
+    MISSING_DEPS=1
+fi
+
+if [ "$MISSING_DEPS" = "1" ]; then
+    echo "[INFO] Installing missing system dependencies..."
+    sudo apt update
+    sudo apt install -y libcairo2-dev libgirepository-2.0-dev \
+        libdbus-1-dev python3-gi gobject-introspection pkg-config \
+        python3-dev python3.12-venv
+else
+    echo "[INFO] System dependencies OK."
+fi
+
 echo "[INFO] Setting up Python venv..."
-python3 -m venv "$APP_DIR/venv"
+VENV_VALID=0
+if [ -d "$APP_DIR/venv" ] && [ -f "$APP_DIR/venv/bin/activate" ]; then
+    if "$APP_DIR/venv/bin/python" --version >/dev/null 2>&1; then
+        if grep -q 'include-system-site-packages = true' "$APP_DIR/venv/pyvenv.cfg" 2>/dev/null; then
+            VENV_VALID=1
+        fi
+    fi
+fi
+
+if [ "$VENV_VALID" = "1" ]; then
+    echo "[INFO] Reusing existing venv..."
+else
+    echo "[INFO] Creating fresh venv (system-site-packages)..."
+    rm -rf "$APP_DIR/venv"
+    python3 -m venv "$APP_DIR/venv" --system-site-packages
+fi
 source "$APP_DIR/venv/bin/activate"
+echo "[INFO] Installing requirements..."
 pip install -r "$APP_DIR/requirements.txt"
 
 echo "[INFO] Installing systemd service..."
@@ -66,7 +105,30 @@ EOF
 
 chmod +x "$BIN_DIR/mailnotice-config"
 
-if ! grep -q 'export PATH="$HOME/.local/bin:$PATH"' ~/.bashrc; then
+# -------------------------------
+# Tạo lệnh mailnotice-help
+# -------------------------------
+cat > "$BIN_DIR/mailnotice-help" <<'HELP'
+#!/usr/bin/env bash
+echo "=== MailNotice Help ==="
+echo ""
+echo "Status:"
+echo "  systemctl --user status mailnotice"
+echo "  journalctl --user -u mailnotice -f"
+echo ""
+echo "Config:"
+echo "  mailnotice-config"
+echo "    - IMAP Host: e.g. imap.gmail.com"
+echo "    - Username: your email"
+echo "    - App password: from https://myaccount.google.com/apppasswords"
+echo ""
+echo "Restart:"
+echo "  systemctl --user restart mailnotice"
+echo ""
+echo "Uninstall:"
+echo "  ./uninstall.sh"
+HELP
+chmod +x "$BIN_DIR/mailnotice-help"
     echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
     echo "[INFO] Added ~/.local/bin to PATH. Please restart terminal or run:"
     echo "    source ~/.bashrc"

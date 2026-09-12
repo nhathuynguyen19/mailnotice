@@ -1,6 +1,6 @@
 # Mail Notice
 
-Real-time email popup notifier for Linux. Watches IMAX inbox and shows desktop notifications on new mail.
+Real-time email popup notifier for Linux. Watches IMAP inbox and shows desktop notifications on new mail.
 
 ## Features
 - Real-time email popup (libnotify)
@@ -19,7 +19,7 @@ chmod +x ./*.sh
 ./install.sh
 ```
 
-`install.sh` auto-detects and installs system deps (`libcairo2-dev`, `python3-gi`, `python3-cairo`, …), creates venv with `--system-site-packages`, then installs `imapclient` via pip.
+`install.sh` auto-detects and installs system deps (`libcairo2-dev`, `python3-gi`, `python3-cairo`, …), creates venv with `--system-site-packages`, then installs `imapclient` via pip (pure Python, fast).
 
 ## Commands
 
@@ -30,19 +30,35 @@ chmod +x ./*.sh
 
 ## Config
 
-Run `mailnotice-config` and enter:
+```bash
+mailnotice-config
+```
+
+Prompts for:
 - **IMAP Host**: e.g. `imap.gmail.com`
 - **Username**: your email
 - **App password**: from https://myaccount.google.com/apppasswords (Gmail)
 
 Saved to `config.json`.
 
+## Help
+
+```bash
+mailnotice-help
+```
+
+Shows service status command, config guide, restart and uninstall.
+
 ## Usage
 
 ```bash
-mailnotice-help                # quick reference
+# Check service
 systemctl --user status mailnotice
+
+# View logs
 journalctl --user -u mailnotice -f
+
+# Restart
 systemctl --user restart mailnotice
 ```
 

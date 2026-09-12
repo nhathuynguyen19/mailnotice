@@ -129,6 +129,8 @@ echo "Uninstall:"
 echo "  ./uninstall.sh"
 HELP
 chmod +x "$BIN_DIR/mailnotice-help"
+
+if ! grep -q 'export PATH="$HOME/.local/bin:$PATH"' ~/.bashrc; then
     echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
     echo "[INFO] Added ~/.local/bin to PATH. Please restart terminal or run:"
     echo "    source ~/.bashrc"

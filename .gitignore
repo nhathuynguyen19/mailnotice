@@ -1,19 +1,2 @@
-### venv ###
-venv/
-
-### .env ###
-.env
-
-### config ###
+/target
 config.json
-
-### python ###
-__pycache__/
-*.pyc
-*.pyo
-*.egg-info/
-dist/
-build/
-.mypy_cache/
-.pytest_cache/
-*.log

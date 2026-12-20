@@ -1,0 +1,14 @@
+[package]
+name = "mailnotice"
+version = "0.2.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[dependencies]
+imap = "2"
+native-tls = "0.2"
+mail-parser = "0.9"
+
+[profile.release]
+opt-level = 2
+strip = true

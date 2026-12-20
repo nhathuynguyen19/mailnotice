@@ -5,7 +5,8 @@ Real-time email popup notifier for Linux. Watches IMAP inbox and shows desktop n
 ## Features
 - Real-time email popup (libnotify)
 - Runs as a user systemd service
-- Low CPU and RAM (~20-30MB)
+- Low CPU and RAM; reconnects with backoff on transient failures
+- Cleans signatures, footers, quoted history and whitespace; popup length limited
 
 ### Preview
 <img width="594" height="314" alt="image" src="https://github.com/user-attachments/assets/553063d3-578f-4e5b-adf8-2e31dc49d083" />
@@ -19,7 +20,7 @@ chmod +x ./*.sh
 ./install.sh
 ```
 
-`install.sh` auto-detects and installs system deps (`libcairo2-dev`, `python3-gi`, `python3-cairo`, …), creates venv with `--system-site-packages`, then installs `imapclient` via pip (pure Python, fast).
+`install.sh` builds the Rust binary with Cargo (release), installs it to `~/.local/bin/mailnotice`, and writes the user systemd service. Transient IMAP/network failures reconnect with exponential backoff instead of stopping the service.
 
 ## Commands
 
@@ -73,5 +74,5 @@ Removes service, venv, `mailnotice-config`, `mailnotice-help`.
 ## Requirements
 
 - Linux (Debian/Ubuntu/Mint/Xubuntu)
-- Python 3.12+
+- Rust/Cargo (build only) and `notify-send` (libnotify-bin)
 - X11 session (for libnotify popup)
